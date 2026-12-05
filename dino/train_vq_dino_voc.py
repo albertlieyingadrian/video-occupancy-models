@@ -78,7 +78,7 @@ class TFAgent:
         self.model.to(device).eval()
 
         ######### gpt setup #########
-        configuration = GPT2Config(vocab_size=8192, n_positions=196 * frame_stack * 2, n_layer=4, n_head=4, n_embed=128) # nano-gpt
+        configuration = GPT2Config(vocab_size=8192, n_positions=196 * frame_stack * 2, n_layer=4, n_head=4, n_embd=128) # nano-gpt
         self.gpt = GPT2LMHeadModel(configuration).to(device)
         self.gpt_target = copy.deepcopy(self.gpt)
         self.gpt_target.generation_config.output_scores = True

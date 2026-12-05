@@ -92,7 +92,7 @@ class TFAgent:
 		##########################
 
 		######### gpt setup #########
-		configuration = GPT2Config(vocab_size=self.codebook_size, n_layer=4, n_head=8, n_embed=512, resid_pdrop=0.2, embd_pdrop=0.2, attn_prdrop=0.2)
+		configuration = GPT2Config(vocab_size=self.codebook_size, n_layer=4, n_head=8, n_embd=512, resid_pdrop=0.2, embd_pdrop=0.2, attn_pdrop=0.2)
 		self.gpt = GPT2LMHeadModel(configuration).to('cuda')
 		self.gpt_target = copy.deepcopy(self.gpt)
 		self.gpt_target.generation_config.output_scores = True
